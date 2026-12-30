@@ -1,0 +1,1 @@
+ALTER TABLE users MODIFY (first_name VARCHAR2(255) NOT NULL , last_name VARCHAR2(255) NOT NULL);

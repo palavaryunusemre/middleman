@@ -1,0 +1,12 @@
+# Inactive by default. Enable with:  --spring.profiles.active=elk
+# Writes the ECS JSON log file that Filebeat ships to Elasticsearch (see docker/filebeat/filebeat.yml).
+logging:
+  file:
+    name: logs/middleman.log
+  structured:
+    format:
+      file: ecs
+  logback:
+    rollingpolicy:
+      max-file-size: 20MB
+      max-history: 7

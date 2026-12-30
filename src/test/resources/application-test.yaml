@@ -1,0 +1,15 @@
+# Docker-free test setup: in-memory H2 instead of Oracle. Redis/RabbitMQ connect lazily and are not used here.
+spring:
+  datasource:
+    url: jdbc:h2:mem:middleman;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ''
+  flyway:
+    enabled: false      # migrations are Oracle SQL; the schema is generated from the entities instead
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-only-secret-test-only-secret-test-only-secret

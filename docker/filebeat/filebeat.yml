@@ -1,0 +1,34 @@
+# Reads the ECS JSON log written by the app and ships WARN/ERROR events to Elasticsearch.
+# Inactive by default. Local use (no Docker): set LOG_PATH to the app's logs folder, then run
+#   filebeat -e --strict.perms=false -c docker/filebeat/filebeat.yml
+# Elasticsearch: ELASTICSEARCH_HOSTS (default http://localhost:9200). Kibana: http://localhost:5601
+filebeat.inputs:
+  - type: filestream
+    id: middleman-app-logs
+    paths:
+      - ${LOG_PATH:/logs}/*.log
+    parsers:
+      - ndjson:
+          target: ""
+          expand_keys: true
+          add_error_key: true
+
+processors:
+  - drop_event:
+      when:
+        not:
+          or:
+            - equals:
+                log.level: "ERROR"
+            - equals:
+                log.level: "WARN"
+
+setup.ilm.enabled: false
+setup.template.name: "middleman-logs"
+setup.template.pattern: "middleman-logs-*"
+
+output.elasticsearch:
+  hosts: ["${ELASTICSEARCH_HOSTS:http://localhost:9200}"]
+  index: "middleman-logs-%{+yyyy.MM.dd}"
+
+logging.level: info

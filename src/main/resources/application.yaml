@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: middleman
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    issuer: middleman
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
